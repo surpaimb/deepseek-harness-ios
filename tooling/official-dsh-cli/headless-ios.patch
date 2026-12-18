@@ -1,0 +1,44 @@
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -300,7 +300,7 @@
+ 	const agents = ctx.get("agents");
+ 	const defaultModel = ctx.get("agentDefaultModel");
+ 	const sessions = ctx.get("sessions");
+-	if (agents === void 0 || defaultModel === void 0 || sessions === void 0) return;
++	if (agents === void 0 || (io.agent === void 0 && defaultModel === void 0) || sessions === void 0) return;
+ 	if (config.sessionId !== void 0 && config.sessionId.trim() === "") throw new Error("headless-runner: sessionId must not be blank");
+ 	const startup = ctx.get("headlessStartup");
+ 	const permissionMode = startup?.permissionMode ?? config.permissionMode;
+@@ -319,7 +319,7 @@
+ 	}
+ 	const task = config.task === void 0 || config.task === "-" ? await internals.readStdin() : config.task;
+ 	if (task.trim() === "") throw new Error("a task is required, for example: dsh --profile headless \"run the tests\"");
+-	const selection = defaultModel.currentSelection();
++	const selection = io.agent === void 0 ? defaultModel.currentSelection() : void 0;
+ 	const agentOptions = { ...selection };
+ 	const setup = (agentCtx, agent) => {
+ 		if (config.sessionId !== void 0) {
+@@ -333,13 +333,15 @@
+ 	const sessionId = brandString(config.sessionId ?? `session-${randomUUID()}`);
+ 	const fs = ctx.get("fs");
+ 	const cwd = fs === void 0 ? process.cwd() : fs.processPath(await fs.resolve("."));
+-	const agent = config.sessionId === void 0 ? (await agents.create({
++	const agent = io.agent ?? (config.sessionId === void 0 ? (await agents.create({
+ 		sessionId,
+ 		meta: { cwd },
+ 		agentOptions,
+ 		setup
+-	})).agent : await resolveAgent(ctx, agents, sessionId, agentOptions, setup, cwd);
++	})).agent : await resolveAgent(ctx, agents, sessionId, agentOptions, setup, cwd));
++	if (agent.session.id !== sessionId) throw new Error("headless-runner: supplied Agent does not match the Session identity");
+ 	await agent.whenIdle();
++	io.signal?.throwIfAborted();
+ 	if (config.sessionId !== void 0) assertAdoptable(agent.session.header, liveEvents(agent.session), sessionId, cwd);
+ 	if (permissionMode !== void 0 && permissions !== void 0) permissions.set(agent.session, permissionMode);
+ 	if (approvalPolicy !== void 0 && approval?.overrideOf(agent.session) !== approvalPolicy) setApprovalPolicy(agent.session, approvalPolicy);
+@@ -405,4 +407,4 @@
+ 	});
+ }
+ //#endregion
+-export { Config, apply, inject, name };
++export { Config, apply, inject, name, run as runWithHostIO };

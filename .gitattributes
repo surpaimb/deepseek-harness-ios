@@ -1,0 +1,13 @@
+* text=auto
+*.sh text eol=lf
+*.swift text eol=lf
+*.mjs text eol=lf
+*.ts text eol=lf
+*.yml text eol=lf
+# Preserve whitespace in the pinned upstream JavaScript template literal.
+Sources/DSHRuntime/Resources/BrowserEffects/page-agent-ui.js whitespace=-blank-at-eol
+# A unified diff prefixes the upstream tab-indented context with a space.
+tooling/official-dsh-cli/headless-ios.patch whitespace=-space-before-tab
+# Preserve the upstream font license texts byte-for-byte.
+Optional/NativeMath/Sources/DSHNativeMath/Licenses/GUST-FONT-LICENSE.txt -text whitespace=-trailing-space
+Optional/NativeMath/Sources/DSHNativeMath/Licenses/LPPL-1.3c.txt -text whitespace=-blank-at-eof

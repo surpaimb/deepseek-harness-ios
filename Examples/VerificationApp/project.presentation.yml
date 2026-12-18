@@ -1,0 +1,16 @@
+packages:
+  DSHNativeMath:
+    path: ../../Optional/NativeMath
+  DSHSwiftTermTerminal:
+    path: ../../Optional/SwiftTermTerminal
+targets:
+  DSHVerification:
+    sources:
+      - path: ../../Vendor/VerificationPresentationNotices
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: DSHNativeMath
+        product: DSHNativeMath
+      - package: DSHSwiftTermTerminal
+        product: DSHSwiftTermTerminal

@@ -1,0 +1,23 @@
+name: DSHShortcutControl
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  DSHShortcutControl:
+    type: application
+    platform: iOS
+    sources: ShortcutControlApp.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.shortcut-control
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DSH Shortcut Control
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+schemes:
+  DSHShortcutControl:
+    build:
+      targets:
+        DSHShortcutControl: all

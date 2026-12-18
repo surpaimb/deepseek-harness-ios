@@ -1,0 +1,42 @@
+name: DSHImageGallerySmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHImageGallerySmoke:
+    type: application
+    platform: iOS
+    sources: ImageGallerySmokeApp.swift
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.image-gallery-smoke
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime
+        product: DSHRuntime
+  DSHImageGallerySmokeTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: Tests
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.image-gallery-smoke.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: DSHImageGallerySmoke
+schemes:
+  DSHImageGallerySmoke:
+    build:
+      targets:
+        DSHImageGallerySmoke: all
+    test:
+      targets:
+        - DSHImageGallerySmokeTests

@@ -1,0 +1,57 @@
+name: DSHVerification
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targetTemplates:
+  VerificationNodeRuntime:
+    sources:
+      - path: ${verificationEngineDirectory}
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: ${verificationNodeXCFramework}
+        embed: true
+targets:
+  DSHVerification:
+    type: application
+    platform: iOS
+    templates:
+      - VerificationNodeRuntime
+    templateAttributes:
+      verificationEngineDirectory: Engine
+      verificationNodeXCFramework: ../../Vendor/NodeMobile.xcframework
+    sources:
+      - path: App
+    info:
+      path: AppInfo.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleDisplayName: DSH Verification
+        NSAlarmKitUsageDescription: 你确认后，App 会为当前工作区设置系统闹钟。
+        NSPhotoLibraryUsageDescription: 你连接系统相簿并确认操作后，App 才会读取或整理照片。
+        PHPhotoLibraryPreventAutomaticLimitedAccessAlert: true
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.verification
+        SWIFT_VERSION: "5.0"
+        HEADER_SEARCH_PATHS: $(inherited)
+        SWIFT_OBJC_BRIDGING_HEADER: App/NodeBridge.h
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime
+        product: DSHRuntime
+      - package: DSHRuntime
+        product: DSHMath
+      - package: DSHRuntime
+        product: DSHConnectorIcons

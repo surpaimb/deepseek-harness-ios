@@ -1,0 +1,5 @@
+nodeLinker: isolated
+packageImportMethod: copy
+ignoreScripts: true
+minimumReleaseAgeExclude:
+  - isomorphic-git@1.45.10

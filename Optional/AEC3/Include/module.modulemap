@@ -1,0 +1,4 @@
+framework module DSHAEC3 {
+    umbrella header "DSHAEC3.h"
+    export *
+}

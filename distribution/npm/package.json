@@ -1,0 +1,11 @@
+{
+  "name": "dsh-ios-runtime",
+  "version": "0.2.0",
+  "description": "Host-neutral native DeepSeek Harness SDK for iOS and macOS",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "files": ["dsh-ios-runtime.mjs", "runtime.zip"],
+  "bin": { "dsh-ios-runtime": "./dsh-ios-runtime.mjs" },
+  "scripts": { "postinstall": "node ./dsh-ios-runtime.mjs prepare --postinstall" }
+}

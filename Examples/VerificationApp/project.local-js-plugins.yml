@@ -1,0 +1,12 @@
+targets:
+  DSHVerification:
+    sources:
+      - path: ../../Optional/QuickJS
+      - path: ../../.artifacts/verification-quickjs/QuickJS
+      - path: ../../.artifacts/verification-quickjs/QuickJSLicenses
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        HEADER_SEARCH_PATHS: "$(inherited) $(SRCROOT)/../../.artifacts/verification-quickjs/QuickJS"
+        OTHER_CFLAGS: '$(inherited) -D_GNU_SOURCE -DCONFIG_VERSION=\"2026-06-04\"'

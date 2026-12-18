@@ -1,0 +1,54 @@
+name: DSHWatchCompanionSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+    watchOS: "10.0"
+packages:
+  DSHRuntime:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    GENERATE_INFOPLIST_FILE: YES
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DSH_WATCH_COMPANION_SMOKE
+targets:
+  DSHWatchPhoneSmoke:
+    type: application
+    platform: iOS
+    sources: [Phone, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.watchsmoke
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    dependencies:
+      - package: DSHRuntime
+        product: DSHWatchSupport
+      - target: DSHWatchAppSmoke
+        embed: true
+        link: false
+        copy:
+          destination: plugins
+  DSHWatchAppSmoke:
+    type: application
+    platform: watchOS
+    sources: [Watch, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.watchsmoke.watchkitapp
+        TARGETED_DEVICE_FAMILY: "4"
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: dev.dshruntime.watchsmoke
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+    dependencies:
+      - package: DSHRuntime
+        product: DSHWatchSupport
+schemes:
+  DSHWatchPhoneSmoke:
+    build:
+      targets:
+        DSHWatchPhoneSmoke: all
+  DSHWatchAppSmoke:
+    build:
+      targets:
+        DSHWatchAppSmoke: all

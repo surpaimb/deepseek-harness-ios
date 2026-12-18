@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "programs": [
+    {
+      "id": "text-tools",
+      "title": "Local text statistics",
+      "sha256": "450bcdb1e23b8a6124df4a89eb0353b716fa83b833feb5e011e72f007ed1fbbe"
+    }
+  ]
+}

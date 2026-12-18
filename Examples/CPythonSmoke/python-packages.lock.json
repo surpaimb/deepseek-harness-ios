@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "pythonVersion": "3.14.10",
+  "packages": [
+    {
+      "name": "wcwidth",
+      "version": "0.2.14",
+      "wheel": "wcwidth-0.2.14-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/af/b5/123f13c975e9f27ab9c0770f514345bd406d0e8d3b7a0723af9d43f710af/wcwidth-0.2.14-py2.py3-none-any.whl",
+      "sha256": "a7bb560c8aee30f9957e5f9895805edd20602f2d7f720186dfd906e82b4982e1",
+      "license": "MIT"
+    }
+  ]
+}

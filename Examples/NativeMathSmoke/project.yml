@@ -1,0 +1,28 @@
+name: DSHNativeMathSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  NativeMath:
+    path: ../../Optional/NativeMath
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHNativeMathSmoke:
+    type: application
+    platform: iOS
+    sources:
+      - NativeMathSmoke.swift
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.native-math-smoke
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: NativeMath
+        product: DSHNativeMath
+      - package: DSHRuntime
+        product: DSHMath

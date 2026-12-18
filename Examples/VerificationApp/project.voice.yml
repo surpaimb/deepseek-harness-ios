@@ -1,0 +1,6 @@
+targets:
+  DSHVerification:
+    info:
+      properties:
+        NSMicrophoneUsageDescription: 使用麦克风录制你主动选择的语音片段。
+        NSSpeechRecognitionUsageDescription: 在设备上将你选择的录音转换成可编辑文字。

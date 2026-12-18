@@ -1,0 +1,10 @@
+targets:
+  DSHVerification:
+    sources:
+      - path: ../../Optional/AEC3/DSHVoiceEchoCanceller.swift
+      - path: ../../Optional/AEC3/DSHWorkspaceEchoFilter.swift
+      - path: ../../Optional/AEC3/DSHLiveEchoPCM.swift
+      - path: ../../Optional/AEC3/DSHLiveVoiceSession.swift
+    dependencies:
+      - framework: ../../.artifacts/aec3-ios/DSHAEC3.xcframework
+        embed: true

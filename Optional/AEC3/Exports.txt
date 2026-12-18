@@ -1,0 +1,4 @@
+_dsh_aec3_create
+_dsh_aec3_destroy
+_dsh_aec3_process
+_dsh_aec3_reset

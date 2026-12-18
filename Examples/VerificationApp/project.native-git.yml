@@ -1,0 +1,28 @@
+targets:
+  DSHVerification:
+    sources:
+      - path: ../../Optional/LibGit2/GitSnapshot.swift
+      - path: ../../Optional/LibGit2/DSHNativeGit.swift
+      - path: ../../Optional/LibGit2/DSHNativeGitFileMerge.swift
+      - path: ../../Optional/LibGit2/DSHNativeGitRepositoryMerge.swift
+      - path: ../../Optional/LibGit2/DSHRemoteGit.swift
+      - path: ../../Optional/LibGit2/DSHRemoteGitCredentialVault.swift
+      - path: ../../Optional/LibGit2/DSHRemoteGitPush.swift
+      - path: ../../Optional/LibGit2/VerificationGitFileMergeSheet.swift
+      - path: ../../Optional/LibGit2/VerificationGitRepositoryMergeSheet.swift
+      - path: ../../Optional/LibGit2/VerificationRemoteGitSheet.swift
+      - path: ../../Optional/LibGit2/VerificationRemoteGitPushSheet.swift
+      - path: ../../Optional/LibGit2/RemoteGitSmoke.swift
+      - path: ../../Optional/LibGit2/NativeGitSmoke.swift
+      - path: ../../.artifacts/libgit2-ios/Licenses
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: ../../.artifacts/libgit2-ios/DSHLibGit2.xcframework
+        embed: false
+      - sdk: libz.tbd
+      - sdk: Security.framework
+      - sdk: CoreFoundation.framework
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DSH_NATIVE_GIT

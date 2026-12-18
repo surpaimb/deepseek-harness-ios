@@ -1,0 +1,9 @@
+{
+  "name": "dsh-companion-adapters-fixture",
+  "private": true,
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "2.14.1",
+    "@agentclientprotocol/claude-agent-acp": "0.117.1",
+    "@openai/codex": "0.177.3"
+  }
+}

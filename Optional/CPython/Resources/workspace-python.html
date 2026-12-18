@@ -1,0 +1,62 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Emscripten evaluates its embedded EM_ASM wrappers while initializing the pinned runtime. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script>
+let stopWorkspacePython = () => {};
+
+function runWorkspacePython(payload) {
+  return new Promise(resolve => {
+    const urls = [];
+    let worker, channel, timer;
+    let finished = false;
+    function finish(result) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      channel?.port1.close();
+      worker?.terminate();
+      for (const url of urls) URL.revokeObjectURL(url);
+      stopWorkspacePython = () => {};
+      resolve(result);
+    }
+    function blob(bytes, type) {
+      const url = URL.createObjectURL(new Blob([bytes], { type }));
+      urls.push(url);
+      return url;
+    }
+    function bytes(base64) {
+      if (Uint8Array.fromBase64) return Uint8Array.fromBase64(base64);
+      const text = atob(base64);
+      return Uint8Array.from(text, character => character.charCodeAt(0));
+    }
+
+    stopWorkspacePython = () => finish({ status: 'cancelled' });
+    timer = setTimeout(() => finish({ status: 'timedOut' }), payload.milliseconds);
+    try {
+      const scriptType = 'text/javascript';
+      worker = new Worker(blob(bytes(payload.worker), scriptType), { type: 'module' });
+      channel = new MessageChannel();
+      channel.port1.onmessage = event => finish(event.data);
+      worker.onerror = () => finish({ status: 'failed' });
+      const wasm = bytes(payload.wasm);
+      const wheels = Object.keys(payload.wheels).sort().map(key => [key, bytes(payload.wheels[key])]);
+      const transfers = [wasm.buffer, channel.port2, ...wheels.map(([, wheel]) => wheel.buffer)];
+      worker.postMessage({
+        loader: blob(bytes(payload.loader), scriptType),
+        module: blob(bytes(payload.module), scriptType),
+        stdlib: blob(bytes(payload.stdlib), 'application/zip'),
+        lock: payload.lock,
+        wasm,
+        wheels,
+        source: payload.source,
+        stdin: payload.stdin,
+        arguments: payload.arguments,
+        port: channel.port2,
+      }, transfers);
+    } catch {
+      finish({ status: 'failed' });
+    }
+  });
+}
+</script>

@@ -1,0 +1,25 @@
+name: DSHVerificationFishPocketReference
+include:
+  - project.full-ffmpeg-902.yml
+targets:
+  DSHVerification:
+    templateAttributes:
+      verificationEngineDirectory: ../../.artifacts/verification-fish-pocket-config/Engine
+      verificationNodeXCFramework: ../../.artifacts/node-mobile-24.20.0-0/NodeMobile.xcframework
+      verificationPythonDirectory: verification-fish-pocket-native-media
+    info:
+      path: ../../.artifacts/verification-fish-pocket-config/AppInfo.plist
+      properties:
+        DSHVerificationDigidemNode: true
+    entitlements:
+      path: ../../.artifacts/verification-fish-pocket-config/Host.entitlements
+  DSHMiniAppWidget:
+    info:
+      path: ../../.artifacts/verification-fish-pocket-config/WidgetInfo.plist
+    entitlements:
+      path: ../../.artifacts/verification-fish-pocket-config/Widget.entitlements
+  DSHVerificationShareInbox:
+    info:
+      path: ../../.artifacts/verification-fish-pocket-config/ShareInfo.plist
+    entitlements:
+      path: ../../.artifacts/verification-fish-pocket-config/Share.entitlements

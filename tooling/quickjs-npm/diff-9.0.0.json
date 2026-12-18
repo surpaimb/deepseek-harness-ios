@@ -1,0 +1,17 @@
+{
+  "name": "diff",
+  "version": "9.0.0",
+  "license": "BSD-3-Clause",
+  "url": "https://registry.npmjs.org/diff/-/diff-9.0.0.tgz",
+  "archiveBytes": 152500,
+  "integrity": "sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==",
+  "publishedEntry": { "browser": "./dist/diff.js" },
+  "bundleType": "umd",
+  "binding": "diff",
+  "adapter": "diff-tool.js",
+  "pluginId": "npm_text_diff",
+  "description": "Compare text or generate and apply a unified patch in memory. Supply JSON stdin with operation, before, and after or patch.",
+  "entry": "dist/diff.min.js",
+  "entrySHA256": "b51a9d2885f2c090dc97b981027395f7e7e6558a46c75ae3747db267913a89ab",
+  "licenseSHA256": "eda81a415869e67809f6a9f3fd6056062cb83a462118e07eec5e92b2e0c40ce9"
+}

@@ -1,0 +1,7 @@
+module DSHLibGit2 [system] {
+    umbrella header "DSHLibGit2.h"
+    export *
+    link "z"
+    link framework "Security"
+    link framework "CoreFoundation"
+}

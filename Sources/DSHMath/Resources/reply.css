@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; }
+body { color: CanvasText; font: -apple-system-body; margin: 1rem; overflow-wrap: anywhere; }
+#reply { white-space: pre-wrap; }
+code, pre { font-family: ui-monospace, monospace; }
+pre { white-space: pre; overflow-x: auto; }
+.katex { white-space: normal; }
+.katex-display { overflow-x: auto; overflow-y: hidden; }

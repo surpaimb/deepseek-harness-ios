@@ -1,0 +1,64 @@
+name: DSHNativePermissionsSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHNativePermissionsSmoke:
+    type: application
+    platform: iOS
+    sources:
+      - PermissionSmokeApp.swift
+      - SelectedCapabilitiesSmoke.swift
+      - NativeActionsSmoke.swift
+      - PhotoAdditionSmoke.swift
+      - PhotoAlbumSmoke.swift
+      - BrowserUploadSmoke.swift
+      - BrowserSessionSmoke.swift
+      - BrowserSelectionSmoke.swift
+      - ../VerificationApp/App/BrowserToolsSmoke.swift
+    info:
+      path: ../../.artifacts/native-permissions-smoke-info.plist
+      properties:
+        UILaunchScreen: {}
+        NSContactsUsageDescription: Verify the simulator Contacts permission state.
+        NSLocationWhenInUseUsageDescription: Verify a synthetic simulator location fix.
+        NSCalendarsFullAccessUsageDescription: Verify synthetic calendar changes in the simulator.
+        NSCalendarsWriteOnlyAccessUsageDescription: Verify synthetic calendar creation in the simulator.
+        NSRemindersFullAccessUsageDescription: Verify synthetic reminder changes in the simulator.
+        NSPhotoLibraryAddUsageDescription: Save one generated image during the Photos addition test.
+        NSPhotoLibraryUsageDescription: Manage the albums created for this simulator test.
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoadsInWebContent: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.native-permissions-smoke
+        SUPPORTED_PLATFORMS: iphonesimulator
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime
+      - package: DSHRuntime
+        product: DSHWatchSupport
+  BrowserUploadSmokeTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: Tests
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.native-permissions-smoke.browser-upload-tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: DSHNativePermissionsSmoke
+schemes:
+  DSHNativePermissionsSmoke:
+    build:
+      targets:
+        DSHNativePermissionsSmoke: all
+    test:
+      targets:
+        - BrowserUploadSmokeTests

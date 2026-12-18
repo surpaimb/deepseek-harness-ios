@@ -1,0 +1,36 @@
+name: DSHMiniAppWidgetUITests
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  DSHMiniAppWidgetUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - MiniAppWidgetHandoffTests.swift
+      - MiniAppCatalogUITests.swift
+      - VerificationShareInboxUITests.swift
+      - VerificationLocalJavaScriptUITests.swift
+      - VerificationQuickJSPluginCatalogUITests.swift
+      - VerificationWorkspaceAlarmsUITests.swift
+      - VerificationProgressControlUITests.swift
+      - VerificationPhotoAlbumsUITests.swift
+      - VerificationDeepSeekHistoryUITests.swift
+      - VerificationWatchProfileUITests.swift
+      - VerificationCanvasReferencesUITests.swift
+      - VerificationConversationShareUITests.swift
+      - ../../SessionProgressSmoke/Tests/SessionControlCenterFixture.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.verification.mini-app-tests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  DSHMiniAppWidgetUITests:
+    build:
+      targets:
+        DSHMiniAppWidgetUITests: [test]
+    test:
+      targets:
+        - DSHMiniAppWidgetUITests
