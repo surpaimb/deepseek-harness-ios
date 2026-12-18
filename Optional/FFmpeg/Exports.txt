@@ -1,0 +1,4 @@
+_OBJC_CLASS_$_DSHFFmpegCancellation
+_OBJC_METACLASS_$_DSHFFmpegCancellation
+_OBJC_CLASS_$_DSHFFmpegProcessor
+_OBJC_METACLASS_$_DSHFFmpegProcessor

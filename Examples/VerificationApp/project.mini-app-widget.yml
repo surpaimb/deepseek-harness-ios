@@ -1,0 +1,52 @@
+targets:
+  DSHVerification:
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
+    sources:
+      - MiniAppWidgetShared
+    info:
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.dshruntime.verification.mini-app
+            CFBundleURLSchemes: [dsh-verification-mini-app]
+          - CFBundleURLName: dev.dshruntime.verification.progress
+            CFBundleURLSchemes: [dsh-verification-progress]
+    entitlements:
+      path: MiniAppWidgetShared/Host.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.dshruntime.verification.mini-app]
+    dependencies:
+      - target: DSHMiniAppWidget
+        embed: true
+  DSHMiniAppWidget:
+    type: app-extension
+    platform: iOS
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
+    sources:
+      - MiniAppWidget
+      - MiniAppWidgetShared
+    dependencies:
+      - package: DSHRuntime
+        product: DSHRuntime
+    info:
+      path: MiniAppWidget/WidgetInfo.plist
+      properties:
+        CFBundleDisplayName: DSH Mini App
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: MiniAppWidget/Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.dshruntime.verification.mini-app]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.verification.mini-app-widget
+        SWIFT_VERSION: "5.0"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES

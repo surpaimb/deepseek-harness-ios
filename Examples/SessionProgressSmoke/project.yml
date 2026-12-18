@@ -1,0 +1,81 @@
+name: DSHSessionProgressSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  DSHSessionProgressSmoke:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - Shared
+    info:
+      path: HostInfo.plist
+      properties:
+        CFBundleDisplayName: DSH Progress
+        UILaunchScreen: {}
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.dshruntime.progress.session
+            CFBundleURLSchemes: [dsh-progress-demo]
+    entitlements:
+      path: Host.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.dshruntime.progress]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.progress
+    dependencies:
+      - package: DSHRuntime
+      - target: DSHProgressWidgets
+        embed: true
+  DSHProgressWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - Shared
+    info:
+      path: WidgetsInfo.plist
+      properties:
+        CFBundleDisplayName: DSH Progress
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.dshruntime.progress]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.progress.widgets
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DSHRuntime
+  SessionProgressTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.progress.tests
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: DSHSessionProgressSmoke
+schemes:
+  DSHSessionProgressSmoke:
+    build:
+      targets:
+        DSHSessionProgressSmoke: all
+    test:
+      targets:
+        - SessionProgressTests

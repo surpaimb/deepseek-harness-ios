@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "pythonVersion": "3.14.10",
+  "pip": {
+    "version": "26.2.2",
+    "wheel": "pip-26.2.2-py3-none-any.whl",
+    "sha256": "fd7f4dfa8190e014013b9f08f3e973f4e4c26ffd179a204895533a7254813a70",
+    "source": "BeeWare Python-Apple-support 3.14-b14 ensurepip",
+    "license": "MIT"
+  },
+  "packages": [
+    {
+      "name": "idna",
+      "version": "3.11",
+      "wheel": "idna-3.11-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/0e/61/66938bbb5fc52dbdf84594873d5b51fb1f7c7794e9c0f5bd885f30bc507b/idna-3.11-py3-none-any.whl",
+      "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.2.14",
+      "wheel": "wcwidth-0.2.14-py2.py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/af/b5/123f13c975e9f27ab9c0770f514345bd406d0e8d3b7a0723af9d43f710af/wcwidth-0.2.14-py2.py3-none-any.whl",
+      "sha256": "a7bb560c8aee30f9957e5f9895805edd20602f2d7f720186dfd906e82b4982e1",
+      "license": "MIT"
+    }
+  ]
+}

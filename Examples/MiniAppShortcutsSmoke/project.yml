@@ -1,0 +1,23 @@
+name: DSHMiniAppShortcutsSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  DSHMiniAppShortcutsSmoke:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: MiniAppShortcutsSmokeTests.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.mini-app-shortcuts-smoke
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  DSHMiniAppShortcutsSmoke:
+    build:
+      targets:
+        DSHMiniAppShortcutsSmoke: [test]
+    test:
+      targets:
+        - DSHMiniAppShortcutsSmoke

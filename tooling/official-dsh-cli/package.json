@@ -1,0 +1,14 @@
+{
+  "name": "dsh-ios-cli-diagnostics",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@deepseek-ai/dsh-app-boot": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-cmdline": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-home-paths": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-http-proxy": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-launch-environment": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-official-bundles": "0.3.0-rc.2",
+    "commander": "15.1.0"
+  }
+}

@@ -1,0 +1,4 @@
+module DSHWorkspacePOSIX {
+    header "../../../Sources/DSHWorkspacePOSIX/include/DSHWorkspacePOSIX.h"
+    export *
+}

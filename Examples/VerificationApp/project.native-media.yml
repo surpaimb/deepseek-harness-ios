@@ -1,0 +1,55 @@
+targetTemplates:
+  VerificationFFmpeg:
+    dependencies:
+      - framework: ../../.artifacts/${verificationFFmpegDirectory}/DSHFFmpeg.xcframework
+        embed: true
+  VerificationPython:
+    sources:
+      - path: ../../.artifacts/${verificationPythonDirectory}/PythonResources
+        type: folder
+        buildPhase: resources
+      - path: ../../.artifacts/${verificationPythonDirectory}/WorkspacePython
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        DSH_PYTHON_OFFLINE_XCFRAMEWORK: '$(PROJECT_DIR)/../../.artifacts/${verificationPythonDirectory}/Python.xcframework'
+    dependencies:
+      - framework: ../../.artifacts/${verificationPythonDirectory}/Python.xcframework
+        embed: true
+    postBuildScripts:
+      - name: Embed reviewed CPython stdlib extensions
+        script: '"$PROJECT_DIR/../../scripts/embed-cpython-offline-pip-ios.sh" "$DSH_PYTHON_OFFLINE_XCFRAMEWORK"'
+        inputFiles:
+          - $(PROJECT_DIR)/../../scripts/embed-cpython-offline-pip-ios.sh
+        inputFileLists:
+          - $(PROJECT_DIR)/../../.artifacts/${verificationPythonDirectory}/OfflinePipInputs.xcfilelist
+        outputFileLists:
+          - $(PROJECT_DIR)/../../.artifacts/${verificationPythonDirectory}/OfflinePipOutputs.xcfilelist
+        basedOnDependencyAnalysis: false
+targets:
+  DSHVerification:
+    templates:
+      - VerificationFFmpeg
+      - VerificationPython
+    templateAttributes:
+      verificationFFmpegDirectory: ffmpeg-ios
+      verificationPythonDirectory: verification-native-media
+    sources:
+      - path: NativeMedia
+        excludes:
+          - dsh_workspace_text.py
+          - model-fixture.mjs
+      - path: ../../Examples/CPythonSmoke/DSHBundledPython.m
+      - path: ../../Examples/CPythonSmoke/DSHBundledPython.h
+      - path: ../../Examples/CPythonSmoke/DSHPythonHostTool.swift
+      - path: ../../Optional/FFmpeg/DSHMediaWorkspaceTool.swift
+      - path: ../../Optional/FFmpeg/DSHMediaCommand.swift
+      - path: ../../Optional/CPython/DSHWorkspacePython.swift
+      - path: ../../Optional/CPython/DSHWorkspacePythonSheet.swift
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: ["$(inherited)", DSH_NATIVE_MEDIA]
+        SWIFT_OBJC_BRIDGING_HEADER: NativeMedia/NativeMediaBridge.h
+        CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: YES

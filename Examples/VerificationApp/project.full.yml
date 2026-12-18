@@ -1,0 +1,16 @@
+include:
+  - project.yml
+  - project.presentation.yml
+  - project.aec3.yml
+  - project.native-media.yml
+  - project.native-git.yml
+  - project.voice.yml
+  - project.mini-app-react.yml
+  - project.mini-app-widget.yml
+  - project.share-inbox.yml
+  - project.local-js-plugins.yml
+targets:
+  DSHVerification:
+    settings:
+      base:
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DSH_NATIVE_MEDIA DSH_NATIVE_GIT DSH_NATIVE_VOICE DSH_MINI_APP_REACT DSH_MINI_APP_WIDGET DSH_SHARE_INBOX DSH_LOCAL_JS_PLUGINS

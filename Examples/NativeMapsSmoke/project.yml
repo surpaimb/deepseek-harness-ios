@@ -1,0 +1,25 @@
+name: DSHNativeMapsSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHNativeMapsSmoke:
+    type: application
+    platform: iOS
+    sources:
+      - NativeMapsSmokeApp.swift
+    info:
+      path: ../../.artifacts/native-maps-smoke-info.plist
+      properties:
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.maps-smoke
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime

@@ -1,0 +1,65 @@
+name: DSHCPythonSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHCPythonSmoke:
+    type: application
+    platform: iOS
+    sources:
+      - CPythonSmokeApp.swift
+      - DSHPythonHostTool.swift
+      - DSHBundledPython.m
+      - DSHBundledPython.h
+      - CPythonSmokeBridge.h
+      - path: PythonResources
+        type: folder
+        buildPhase: resources
+      - path: Engine
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.cpython-smoke
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        DSH_PYTHON_OFFLINE_XCFRAMEWORK: '$(PROJECT_DIR)/Python.xcframework'
+        CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER: NO
+        SWIFT_VERSION: "6.0"
+        SWIFT_OBJC_BRIDGING_HEADER: CPythonSmokeBridge.h
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime
+      - framework: ../../Vendor/NodeMobile.xcframework
+        embed: true
+      - framework: Python.xcframework
+        embed: true
+    postBuildScripts:
+      - name: Embed reviewed CPython stdlib extensions
+        script: '"$PROJECT_DIR/../../scripts/embed-cpython-offline-pip-ios.sh" "$DSH_PYTHON_OFFLINE_XCFRAMEWORK"'
+        inputFiles:
+          - $(PROJECT_DIR)/../../scripts/embed-cpython-offline-pip-ios.sh
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/PythonResources/OfflinePip/Lock.json
+        inputFileLists:
+          - $(PROJECT_DIR)/OfflinePipInputs.xcfilelist
+        outputFileLists:
+          - $(PROJECT_DIR)/OfflinePipOutputs.xcfilelist
+        basedOnDependencyAnalysis: false

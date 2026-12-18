@@ -1,0 +1,11 @@
+Workspace Python embeds the Pyodide 314.0.8 npm publication.
+
+Pyodide 314.0.8 source (MPL-2.0): https://github.com/pyodide/pyodide/tree/314.0.8
+CPython 3.14.2 source (PSF-2.0): https://github.com/python/cpython/tree/v3.14.2
+Emscripten 5.0.3 source (MIT or NCSA): https://github.com/emscripten-core/emscripten/tree/5.0.3
+Pyodide build inputs and license notices: https://github.com/pyodide/pyodide/tree/314.0.8/cpython
+
+The packaged WebAssembly module's linear memory maximum is reduced to 128 MiB by
+Optional/CPython/stage-runtime.py in the dsh-ios-runtime source tree. The package
+registry is also omitted from the staged lock file. The Pyodide sources describe
+building the original release. The staging script reproduces these two changes.

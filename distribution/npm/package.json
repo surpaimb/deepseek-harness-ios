@@ -1,0 +1,42 @@
+{
+  "name": "dsh-ios-runtime",
+  "version": "0.3.0-rc.2",
+  "description": "Embed DeepSeek Harness in iPhone and iPad apps with Swift, streaming ACP sessions, MCP tools and host-controlled approvals.",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "ios",
+    "ipados",
+    "swift",
+    "swift-package-manager",
+    "ai-agent",
+    "agent-client-protocol",
+    "acp",
+    "mcp",
+    "nodejs-mobile"
+  ],
+  "homepage": "https://github.com/surpaimb/deepseek-harness-ios#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/surpaimb/deepseek-harness-ios.git"
+  },
+  "bugs": {
+    "url": "https://github.com/surpaimb/deepseek-harness-ios/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dsh-ios-runtime.mjs",
+    "runtime.zip"
+  ],
+  "bin": {
+    "dsh-ios-runtime": "./dsh-ios-runtime.mjs"
+  },
+  "scripts": {
+    "postinstall": "node ./dsh-ios-runtime.mjs prepare --postinstall"
+  }
+}

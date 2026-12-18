@@ -1,0 +1,23 @@
+name: DSHAEC3Smoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  DSHAEC3Smoke:
+    type: application
+    platform: iOS
+    sources:
+      - AEC3SmokeApp.swift
+      - DSHVoiceEchoCanceller.swift
+      - DSHLiveEchoPCM.swift
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.aec3-smoke
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - framework: DSHAEC3.xcframework
+        embed: true

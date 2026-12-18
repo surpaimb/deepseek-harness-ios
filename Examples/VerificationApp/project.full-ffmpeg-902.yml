@@ -1,0 +1,21 @@
+name: DSHVerificationFFmpeg902
+include:
+  - project.full.yml
+targets:
+  DSHVerification:
+    templateAttributes:
+      verificationFFmpegDirectory: ffmpeg-ios-9.0.2
+    info:
+      path: ../../.artifacts/verification-ffmpeg-902-config/AppInfo.plist
+    entitlements:
+      path: ../../.artifacts/verification-ffmpeg-902-config/Host.entitlements
+  DSHMiniAppWidget:
+    info:
+      path: ../../.artifacts/verification-ffmpeg-902-config/WidgetInfo.plist
+    entitlements:
+      path: ../../.artifacts/verification-ffmpeg-902-config/Widget.entitlements
+  DSHVerificationShareInbox:
+    info:
+      path: ../../.artifacts/verification-ffmpeg-902-config/ShareInfo.plist
+    entitlements:
+      path: ../../.artifacts/verification-ffmpeg-902-config/Share.entitlements

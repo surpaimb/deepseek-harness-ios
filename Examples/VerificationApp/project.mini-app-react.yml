@@ -1,0 +1,6 @@
+targets:
+  DSHVerification:
+    sources:
+      - path: ../../Vendor/ReactMiniAppAssets
+        type: folder
+        buildPhase: resources

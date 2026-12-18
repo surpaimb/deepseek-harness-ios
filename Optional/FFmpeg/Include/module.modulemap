@@ -1,0 +1,5 @@
+framework module DSHFFmpeg {
+    umbrella header "DSHFFmpeg.h"
+    export *
+    module * { export * }
+}

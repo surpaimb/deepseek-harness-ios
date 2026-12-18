@@ -1,0 +1,11 @@
+{
+  "version": "16.37.0",
+  "integrity": "sha512-8mCJIhpMYOL9g13GW59EiL3sVXJnTEKGCTZFaekl9UQ3Qo0SwVjnLaJ82QiaH8BKBdouEDzrHMXIWh8cBIy48A==",
+  "source": "https://registry.npmjs.org/simple-icons/-/simple-icons-16.37.0.tgz",
+  "icons": [
+    "github",
+    "googledrive",
+    "linear",
+    "notion"
+  ]
+}

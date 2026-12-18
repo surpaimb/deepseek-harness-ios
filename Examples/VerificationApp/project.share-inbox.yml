@@ -1,0 +1,50 @@
+targets:
+  DSHVerification:
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
+    entitlements:
+      properties:
+        com.apple.security.application-groups: [group.dev.dshruntime.verification.share-inbox]
+    dependencies:
+      - target: DSHVerificationShareInbox
+        embed: true
+  DSHVerificationShareInbox:
+    type: app-extension
+    platform: iOS
+    attributes:
+      SystemCapabilities:
+        com.apple.ApplicationGroups.iOS:
+          enabled: 1
+    sources:
+      - ../ShareInboxSmoke/ShareViewController.swift
+    info:
+      path: ShareInboxExtension/ExtensionInfo.plist
+      properties:
+        CFBundleDisplayName: DSH Share
+        DSHShareAppGroup: group.dev.dshruntime.verification.share-inbox
+        DSHShareTitle: 存入 DSH 收件箱
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsAttachmentsWithMaxCount: 8
+              NSExtensionActivationSupportsFileWithMaxCount: 8
+              NSExtensionActivationSupportsImageWithMaxCount: 8
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 8
+    entitlements:
+      path: ShareInboxExtension/Share.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.dshruntime.verification.share-inbox]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.verification.share-inbox
+        SWIFT_VERSION: "5.0"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: YES
+    dependencies:
+      - package: DSHRuntime

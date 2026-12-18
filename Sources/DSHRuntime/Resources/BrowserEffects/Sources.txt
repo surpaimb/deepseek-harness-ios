@@ -1,0 +1,2 @@
+ai-motion 0.4.8 | MIT | sha512-9nQVjf8lrYQWSW0sZdb9bES4x8Ei1w9C0S62po2KvRbMjslmjm0WMeszyW771SEauDnu4YGWqurLZ/gCkCTosQ==
+page-agent-ui 1.12.4 | MIT | sha512-ucjN8l2PB6uBhZEHFc4AunMDLxl4ZRcsLTlSaV7QsxFOnxR6/2V6kHeTJ+YhaY/GmoRs2CzA6Sxghe/YkBXjgQ==

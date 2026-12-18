@@ -1,0 +1,46 @@
+name: DSHAlarmSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHAlarmSmoke:
+    type: application
+    platform: iOS
+    sources: AlarmSmokeApp.swift
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: DSH Alarm Fixture
+        NSAlarmKitUsageDescription: Authorize future synthetic alarms for the DSH simulator test.
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "dev.dshruntime.alarm-smoke${DSH_ALARM_TEST_SUFFIX}"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime
+        product: DSHRuntime
+  DSHAlarmSmokeTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: Tests
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "dev.dshruntime.alarm-smoke${DSH_ALARM_TEST_SUFFIX}.tests"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: DSHAlarmSmoke
+schemes:
+  DSHAlarmSmoke:
+    build:
+      targets:
+        DSHAlarmSmoke: all
+    test:
+      targets:
+        - DSHAlarmSmokeTests

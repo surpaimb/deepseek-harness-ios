@@ -1,0 +1,31 @@
+{
+  "version": "0.3.0-rc.2",
+  "tag": "dsh-v0.3.0-rc.2",
+  "commit": "3c8592f5417a5cb74e52832ac656260f3a3b58ee",
+  "source": {
+    "gitTree": "9b84a48b023148cdd088045346d0829b2f43b9cd",
+    "url": "https://codeload.github.com/deepseek-ai/deepseek-harness/tar.gz/3c8592f5417a5cb74e52832ac656260f3a3b58ee",
+    "pnpmLock": {
+      "path": "pnpm-lock.yaml",
+      "gitBlob": "09dd790887d4831de022e2394e360fa11aa71cd2",
+      "sha256": "cdd22db56ec40d5f140c48276e0d5a5f5cc9cf9253bd8b6b79c08c4dea4a94cd"
+    }
+  },
+  "npm": {
+    "dsh": {
+      "url": "https://registry.npmjs.org/@deepseek-ai/dsh/-/dsh-0.3.0-rc.2.tgz",
+      "sha256": "ea7632ce50de572d55abd24ca347287a04d11c8b3025140a3e65281ed2bcf439",
+      "integrity": "sha512-BJ0uIr5IzKTt3ngON6wwzl1SNTTmU4PMFmPO3lpaxOGgfk7Mrk765Xie+Wptmm7lK9wWVs004+iVaTmuPkAM/A=="
+    },
+    "dsh-base": {
+      "url": "https://registry.npmjs.org/@deepseek-ai/dsh-base/-/dsh-base-0.3.0-rc.2.tgz",
+      "sha256": "fb29ce81a035a097b7e37f02e081f0bdaf8b4798541334728e5adfeeae786c4c",
+      "integrity": "sha512-l5qr0Pc6SRF//0PAvb8kD88d1GbPawaILXQ8efvACV6XjdlDyQQXwJktgb3lCMJvJH9BYa/0OwplcmMSvzoN3g=="
+    },
+    "dsh-headless": {
+      "url": "https://registry.npmjs.org/@deepseek-ai/dsh-headless/-/dsh-headless-0.3.0-rc.2.tgz",
+      "sha256": "0e1845f82600eb24c5654132a0856d309c35e2bd72f6cbf9aa7b8ba47f08b324",
+      "integrity": "sha512-cVfhSSyNMcINOi6rJYKL+foNk7zOqsRoEeasdNQe3uViQLnHRHnXyfd3OA/B5nK7JwyGsarCmMtP16eKjVz9TQ=="
+    }
+  }
+}

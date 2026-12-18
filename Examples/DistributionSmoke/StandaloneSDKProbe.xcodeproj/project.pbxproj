@@ -1,0 +1,274 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FC56D4F8443BC2B63167412B /* StandaloneVoiceProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = D546CD9803CA4896BA27A4B8 /* StandaloneVoiceProbe.swift */; };
+		821F8487E43FAAE6F75001AE /* StandaloneHistoryProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = A499521EC89348EDD2933770 /* StandaloneHistoryProbe.swift */; };
+		C6177AED8304ADCA7587604A /* DeviceRuntimeSmokeModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927AB3D8888834F66D3A31F0 /* DeviceRuntimeSmokeModel.swift */; };
+		753C6437733E38D1DC371F35 /* Probe.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADC1C142D323D42292BC7383 /* Probe.swift */; };
+		ADFFC6A8C49D97F10150A7CB /* StandaloneACPProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8840AA803E56E2CB7A946A55 /* StandaloneACPProbe.swift */; };
+		BDAEF53A49F59CCBB2971E2C /* DSHLocalRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 28DF302F77674B6D4599811C /* DSHLocalRuntime */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		D546CD9803CA4896BA27A4B8 /* StandaloneVoiceProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandaloneVoiceProbe.swift; sourceTree = "<group>"; };
+		A499521EC89348EDD2933770 /* StandaloneHistoryProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandaloneHistoryProbe.swift; sourceTree = "<group>"; };
+		927AB3D8888834F66D3A31F0 /* DeviceRuntimeSmokeModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceRuntimeSmokeModel.swift; sourceTree = "<group>"; };
+		2D9B97F6E63C9EC872D24D9E /* SDK */ = {isa = PBXFileReference; lastKnownFileType = folder; name = SDK; path = "node_modules/dsh-ios-runtime/SDK"; sourceTree = SOURCE_ROOT; };
+		8840AA803E56E2CB7A946A55 /* StandaloneACPProbe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandaloneACPProbe.swift; sourceTree = "<group>"; };
+		ADC1C142D323D42292BC7383 /* Probe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Probe.swift; sourceTree = "<group>"; };
+		DB0C668863C46998F74BB505 /* StandaloneSDKProbe.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = StandaloneSDKProbe.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E6374194DFF953325A4E07D2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BDAEF53A49F59CCBB2971E2C /* DSHLocalRuntime in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		77D733FC6471E56F7A83B3B1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				DB0C668863C46998F74BB505 /* StandaloneSDKProbe.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BA7F12D18AB4AE0636D72CE3 = {
+			isa = PBXGroup;
+			children = (
+				E164008F609E2C5F87A7B737 /* Packages */,
+				BE3F1D5A4FA2A8865D7E4ABE /* Sources */,
+				77D733FC6471E56F7A83B3B1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		BE3F1D5A4FA2A8865D7E4ABE /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				ADC1C142D323D42292BC7383 /* Probe.swift */,
+				8840AA803E56E2CB7A946A55 /* StandaloneACPProbe.swift */,
+				A499521EC89348EDD2933770 /* StandaloneHistoryProbe.swift */,
+				D546CD9803CA4896BA27A4B8 /* StandaloneVoiceProbe.swift */,
+				927AB3D8888834F66D3A31F0 /* DeviceRuntimeSmokeModel.swift */,
+			);
+			name = "Sources";
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E164008F609E2C5F87A7B737 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				2D9B97F6E63C9EC872D24D9E /* SDK */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		46C27163A75B9CD41E729FBF /* StandaloneSDKProbe */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DFA2E1D2223C5E97CC61E1FA /* Build configuration list for PBXNativeTarget "StandaloneSDKProbe" */;
+			buildPhases = (
+				682083F9E53B1D0A04CAEC13 /* Sources */,
+				E6374194DFF953325A4E07D2 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StandaloneSDKProbe;
+			packageProductDependencies = (
+				28DF302F77674B6D4599811C /* DSHLocalRuntime */,
+			);
+			productName = StandaloneSDKProbe;
+			productReference = DB0C668863C46998F74BB505 /* StandaloneSDKProbe.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3FD112EE365E35C890821E5D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = DDA22B4B7F86CCA0DA02D7DE /* Build configuration list for PBXProject "StandaloneSDKProbe" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = BA7F12D18AB4AE0636D72CE3;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				28F27F5C84B2D96F3846DE68 /* XCLocalSwiftPackageReference "node_modules/dsh-ios-runtime/SDK" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 77D733FC6471E56F7A83B3B1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				46C27163A75B9CD41E729FBF /* StandaloneSDKProbe */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		682083F9E53B1D0A04CAEC13 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				753C6437733E38D1DC371F35 /* Probe.swift in Sources */,
+				ADFFC6A8C49D97F10150A7CB /* StandaloneACPProbe.swift in Sources */,
+				821F8487E43FAAE6F75001AE /* StandaloneHistoryProbe.swift in Sources */,
+				FC56D4F8443BC2B63167412B /* StandaloneVoiceProbe.swift in Sources */,
+				C6177AED8304ADCA7587604A /* DeviceRuntimeSmokeModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		2E35D5AD7651BA3D9F507CCC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3FDAFE121D1E4DEAB79D3DA3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DSH_DISTRIBUTION_SMOKE";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.dshruntime.distribution-smoke";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		42537F9DE1878CEC875F5617 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DSH_DISTRIBUTION_SMOKE";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "dev.dshruntime.distribution-smoke";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C98D954336B8599EC9ADE8CB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		DDA22B4B7F86CCA0DA02D7DE /* Build configuration list for PBXProject "StandaloneSDKProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C98D954336B8599EC9ADE8CB /* Debug */,
+				2E35D5AD7651BA3D9F507CCC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DFA2E1D2223C5E97CC61E1FA /* Build configuration list for PBXNativeTarget "StandaloneSDKProbe" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				42537F9DE1878CEC875F5617 /* Debug */,
+				3FDAFE121D1E4DEAB79D3DA3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		28F27F5C84B2D96F3846DE68 /* XCLocalSwiftPackageReference "node_modules/dsh-ios-runtime/SDK" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = "node_modules/dsh-ios-runtime/SDK";
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		28DF302F77674B6D4599811C /* DSHLocalRuntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DSHLocalRuntime;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 3FD112EE365E35C890821E5D /* Project object */;
+}

@@ -1,0 +1,10 @@
+name: DSHVerificationWatchProfile
+include:
+  - project.full.yml
+  - project.watch.yml
+targets:
+  DSHVerification:
+    settings:
+      base:
+        # Keep the full profile's flags when enabling the additional Watch target.
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) DSH_NATIVE_MEDIA DSH_NATIVE_GIT DSH_NATIVE_VOICE DSH_MINI_APP_REACT DSH_MINI_APP_WIDGET DSH_SHARE_INBOX DSH_LOCAL_JS_PLUGINS DSH_VERIFICATION_WATCH

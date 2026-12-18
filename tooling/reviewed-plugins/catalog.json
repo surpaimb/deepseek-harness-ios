@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "packages": [
+    {
+      "name": "@xrn1997/dsh-session-delete",
+      "version": "0.14.1",
+      "integrity": "sha512-EMWqWKZZs2/VJOLUtOnscYY5IKtTPGcd5DyNcR8/bIEvBRKSFO9O6XncPV6O7PO/UASncMCXeZYOuSLec/aRPQ==",
+      "entry": "lib/index.js",
+      "license": "Apache-2.0",
+      "notices": ["LICENSE", "THIRD_PARTY_NOTICES.md"],
+      "operation": "session-trash-list",
+      "description": "View the current workspace trash using the original DSH session-delete plug-in."
+    },
+    {
+      "name": "dsh-image-gen",
+      "version": "0.11.4",
+      "integrity": "sha512-yXAqFbO9gRvwDjasK7AYCNmfWP8q5U9ZjeVJcMVtyyt1DS5qZJ3k0ndPfxdUU9tMTlSX/DUPWtd8P1UAdVUkkg==",
+      "entry": "lib/index.js",
+      "license": "Apache-2.0",
+      "notices": ["LICENSE"],
+      "archiveByteLimit": 33554432,
+      "operation": "image-studio-capabilities",
+      "galleryZIP": true,
+      "canvasSnapshot": true,
+      "handdrawInspiration": true,
+      "description": "Explore the original DSH Image Studio's offline model and output capabilities."
+    }
+  ]
+}

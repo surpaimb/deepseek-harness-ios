@@ -1,0 +1,55 @@
+name: DSHQuickJSSmoke
+options:
+  minimumXcodeGenVersion: 2.49.1
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  DSHRuntime:
+    path: ../..
+targets:
+  DSHQuickJSSmoke:
+    type: application
+    platform: iOS
+    sources:
+      - QuickJSSmokeApp.swift
+      - QuickJSSmokeBridge.h
+      - DSHQuickJSProgram.swift
+      - DSHQuickJSPluginStore.swift
+      - DSHQuickJSPluginCatalog.swift
+      - DSHQuickJS.m
+      - DSHQuickJS.h
+      - QuickJS
+      - path: QuickJSLicenses
+        type: folder
+        buildPhase: resources
+      - path: Engine
+        type: folder
+        buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dshruntime.quickjs-smoke
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+        HEADER_SEARCH_PATHS: "$(SRCROOT)/QuickJS"
+        OTHER_CFLAGS: '$(inherited) -D_GNU_SOURCE -DCONFIG_VERSION=\"2026-06-04\"'
+        SWIFT_VERSION: "6.0"
+        SWIFT_OBJC_BRIDGING_HEADER: QuickJSSmokeBridge.h
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - package: DSHRuntime
+      - framework: ../../Vendor/NodeMobile.xcframework
+        embed: true

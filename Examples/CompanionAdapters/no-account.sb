@@ -1,0 +1,13 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny mach-lookup)
+(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo"))
+(deny file-read-data
+  (require-all (subpath "/Users")
+    (require-not (subpath (param "fixture")))
+    (require-not (subpath (param "dependencies")))
+    (require-not (literal (param "node_executable"))))
+  (subpath "/Volumes") (subpath "/private/var/root"))
+(deny file-write*
+  (require-all (require-not (subpath (param "fixture"))) (require-not (literal "/dev/null"))))
