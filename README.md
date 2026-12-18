@@ -6,6 +6,16 @@
 
 This independent SDK embeds [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and NodeMobile in your app process. Your app supplies its UI, accounts, approvals and model configuration. Inference runs on the configured service. Prompts and approved tool results can reach that service. Local sessions work without a desktop DSH host.
 
+## Resume a conversation after relaunch
+
+In this iPhone simulator recording, the app and the mock model service both restart. The follow-up question omits the meeting place. The mock service reads it from the session history in the new request. Watch for the same session fingerprint, `875B4117`, on both launches.
+
+https://github.com/user-attachments/assets/622e0a6f-2bf6-4163-a348-0c0aa252bb48
+
+[Download the MP4](https://github.com/surpaimb/deepseek-harness-ios/releases/download/v0.3.0-rc.2/dsh-ios-demo.mp4) · 26 seconds · Chinese captions · Mock model · Startup waits shown at 10× speed
+
+A separate Swift demo app sends two scripted prompts. The [quickstart](docs/ios-quickstart-en.md) uses a simpler UI and a fixed reply.
+
 ## Install the 0.3 preview
 
 SDK `0.3.0-rc.2` embeds DSH `0.3.0-rc.2` and NodeMobile `24.23.0`. Both framework slices have been rebuilt to remove build-machine paths. [Release notes](CHANGELOG.md) · [Build a local archive](docs/node-ios.md#隔离构建)

@@ -6,6 +6,16 @@
 
 这是基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的独立 SDK。App 内嵌 DSH 和 NodeMobile，本地会话无需桌面 DSH 服务。宿主提供界面、账号、审批和模型配置。模型推理由配置的服务处理，提示词和获准读取的工具结果可能发送给该服务。
 
+## 关闭 App 后继续原会话
+
+第一轮约好周六在松风书店见。App 和模拟模型服务重启后，只问「我们约在哪里见面？」模拟服务从新请求携带的会话历史中读出了地点。两次启动显示的会话指纹都是 `875B4117`。
+
+https://github.com/user-attachments/assets/622e0a6f-2bf6-4163-a348-0c0aa252bb48
+
+[下载 MP4 原片](https://github.com/surpaimb/deepseek-harness-ios/releases/download/v0.3.0-rc.2/dsh-ios-demo.mp4) · 26 秒 · 中文字幕 · iPhone 模拟器 · 模拟模型 · 启动等待 10 倍速
+
+录像使用独立 Swift 演示界面，自动发送两条预设消息。[快速接入示例](docs/ios-quickstart-zh.md)使用精简界面和固定回复。
+
 ## 安装 0.3 候选版
 
 SDK `0.3.0-rc.2` 内嵌 DSH `0.3.0-rc.2` 和 NodeMobile `24.23.0`。本次修复两个切片携带构建机路径的问题。[变更记录](CHANGELOG.md) · [隔离构建本地归档](docs/node-ios.md#隔离构建)
