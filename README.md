@@ -2,7 +2,7 @@
 
 **Run DeepSeek Harness inside an iPhone or iPad app.** Use Swift to stream replies, ask permission before a tool reads a file, and resume the conversation after relaunch.
 
-[简体中文](README.zh-CN.md) · [Install](#install) · [npm](https://www.npmjs.com/package/dsh-ios-runtime) · [Issues](https://github.com/surpaimb/deepseek-harness-ios/issues) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[简体中文](README.zh-CN.md) · [Install](#install) · [FinClaw demo](#finclaw-tool-approvals) · [npm](https://www.npmjs.com/package/dsh-ios-runtime) · [Issues](https://github.com/surpaimb/deepseek-harness-ios/issues) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 This independent SDK embeds [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and NodeMobile in your app process. Your app supplies its UI, accounts, approvals and model configuration. Inference runs on the configured service. Prompts and approved tool results can reach that service. Local sessions work without a desktop DSH host.
 
@@ -46,9 +46,21 @@ test -f node_modules/dsh-ios-runtime/SDK/Package.swift
 
 The root Swift package is for source development. Use the local package installed by npm to link the prebuilt engine.
 
+## FinClaw tool approvals
+
+**Episode 2 · Can the agent read a file twice if you tap “Allow once”?** A test build of FinClaw for iOS uses **0.3.0-rc.2** to analyze a fictional earnings report. When the agent calls `read_workspace_text`, the app shows the file and asks for approval through ACP `session/request_permission`. FinClaw is an example app. The SDK has no dependency on it.
+
+https://github.com/user-attachments/assets/493b82c3-6e61-4e52-83dd-c22800fd11b9
+
+The video compares two runs. Denying the read returns no new data. Allowing it once returns revenue and net income for two periods. Revenue rose 20%, yet net income fell 10%. Net margin dropped from **10% to 7.5%**.
+
+In a separate test, we requested the same file three times in one session. We denied the first read and allowed the second once. **The app asked again on the third read.** We denied it. The three calls returned **0, 4 and 0** new fields, respectively. Earlier results stayed in the conversation history.
+
+[Watch the MP4](https://github.com/user-attachments/assets/493b82c3-6e61-4e52-83dd-c22800fd11b9) · 25 seconds · iPhone Simulator · Chinese captions and AI narration · Shortened waits. A script drove the UI and calculated the metrics. A model running on a Mac summarized the trend.
+
 ## Resume a conversation after relaunch
 
-This recording uses **0.3.0-rc.2** on the iPhone simulator. The app and the mock model service both restart. The follow-up question omits the meeting place. The mock service reads it from the session history in the new request. Look for the same session fingerprint, `875B4117`, on both launches.
+**Episode 1** uses **0.3.0-rc.2** on the iPhone simulator. The app and the mock model service both restart. The follow-up question omits the meeting place. The mock service reads it from the session history in the new request. Look for the same session fingerprint, `875B4117`, on both launches.
 
 https://github.com/user-attachments/assets/622e0a6f-2bf6-4163-a348-0c0aa252bb48
 
